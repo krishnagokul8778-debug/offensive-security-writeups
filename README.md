@@ -37,7 +37,7 @@ A level-by-level series of Linux command-line challenges (filesystem navigation,
 
 | Series | Levels | Status |
 |---|---|---|
-| [Linux fundamentals](linux-fundamentals/) | 01–13 | 12 solved, 1 lab misconfigured (diagnosed and reported) |
+| [Linux fundamentals](linux-fundamentals/) | 01–17 | 16 solved, 1 lab misconfigured (diagnosed and reported) |
 
 ## Full reports
 

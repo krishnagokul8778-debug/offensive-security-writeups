@@ -23,13 +23,21 @@ Hands-on Linux command-line challenges from the **CICSA** course labs (Part 1: T
 | 11 | I/O Redirection | stdout/stderr, `2>/dev/null` | ✅ Solved | [link](linux-beginner-level-11-io-redirection.md) |
 | 12 | Unique Line Detection | `sort \| uniq -u`, stack counting | ✅ Solved | [link](linux-beginner-level-12-unique-line-detection.md) |
 | 13 | Strings in Binary Blobs | `strings`, `file` | ✅ Solved | [link](linux-beginner-level-13-strings-in-binary-blobs.md) |
+| 14 | Character Stream Translation | `tr`, ROT13 + digit substitution | ✅ Solved | [link](linux-beginner-level-14-character-stream-translation.md) |
+| 15 | Hexdump Reversion | `xxd -r`, `xxd -r -p`, double encoding | ✅ Solved | [link](linux-beginner-level-15-hexdump-reversion.md) |
+| 16 | Multi-layer Decompression | `file`, `xzcat`, `bzcat`, `zcat`, `tar` | ✅ Solved | [link](linux-beginner-level-16-multi-layer-decompression.md) |
+| 17 | File Diffing | `wc -l`, `cmp`, `diff` (FIM) | ✅ Solved | [link](linux-beginner-level-17-file-diffing.md) |
+
+**Totals:** 16 solved · 1 lab misconfigured · 17 attempted
 
 ## Skills covered so far
 - Navigating and searching the filesystem (`cd`, `ls -la`, `find`, `readlink`)
 - Reading and filtering data (`cat`, `head`, `tail`, `less`, `grep`, `strings`, `sort`, `uniq`)
+- Decoding and unpacking (`tr`, `xxd`, `zcat`/`bzcat`/`xzcat`, `tar`)
+- Comparing files and spotting tampering (`wc`, `cmp`, `diff`)
 - Linux permissions for files and directories (`chmod`, `ls -ld`, ownership)
 - Shell mechanics: pipes, stdout/stderr redirection, option parsing (`--`)
 - Troubleshooting: diagnosing a broken lab (root-owned `700` directory) with evidence
 
 ## Why this matters for SOC work
-Log triage (`grep`, `sort | uniq -c`), malware triage (`strings`, `file`), privilege-escalation awareness (permissions, symlinks, wildcard injection) and quiet scripting (`2>/dev/null`) are everyday analyst skills. These labs are the foundation.
+Log triage (`grep`, `sort | uniq -c`), malware triage (`strings`, `file`, unpacking nested archives, decoding obfuscated strings), file integrity checks (`diff`), privilege-escalation awareness (permissions, symlinks, wildcard injection) and quiet scripting (`2>/dev/null`) are everyday analyst skills. These labs are the foundation.

@@ -27,14 +27,19 @@ Hands-on Linux command-line challenges from the **CICSA** course labs (Part 1: T
 | 15 | Hexdump Reversion | `xxd -r`, `xxd -r -p`, double encoding | ✅ Solved | [link](linux-beginner-level-15-hexdump-reversion.md) |
 | 16 | Multi-layer Decompression | `file`, `xzcat`, `bzcat`, `zcat`, `tar` | ✅ Solved | [link](linux-beginner-level-16-multi-layer-decompression.md) |
 | 17 | File Diffing | `wc -l`, `cmp`, `diff` (FIM) | ✅ Solved | [link](linux-beginner-level-17-file-diffing.md) |
+| 18 | Specific Line Extraction | `sed -n 'Np'`, `awk 'NR==N'`, `head \| tail` | ✅ Solved | [link](linux-beginner-level-18-specific-line-extraction.md) |
+| 19 | Delimited Column Extraction | `cut -d -f`, `awk -F`, multi-condition filters | ✅ Solved | [link](linux-beginner-level-19-delimited-column-extraction.md) |
+| 20 | SSH Key Authentication | `chmod 600`, `ssh -i`, octal permissions | ✅ Solved | [link](linux-beginner-level-20-ssh-key-authentication.md) |
 
-**Totals:** 16 solved · 1 lab misconfigured · 17 attempted
+**Totals:** 19 solved · 1 lab misconfigured · 20 attempted
 
 ## Skills covered so far
 - Navigating and searching the filesystem (`cd`, `ls -la`, `find`, `readlink`)
 - Reading and filtering data (`cat`, `head`, `tail`, `less`, `grep`, `strings`, `sort`, `uniq`)
 - Decoding and unpacking (`tr`, `xxd`, `zcat`/`bzcat`/`xzcat`, `tar`)
 - Comparing files and spotting tampering (`wc`, `cmp`, `diff`)
+- Extracting lines and columns from structured data (`sed`, `awk`, `cut`)
+- Key-based SSH authentication and private-key hygiene (`ssh -i`, `chmod 600`)
 - Linux permissions for files and directories (`chmod`, `ls -ld`, ownership)
 - Shell mechanics: pipes, stdout/stderr redirection, option parsing (`--`)
 - Troubleshooting: diagnosing a broken lab (root-owned `700` directory) with evidence

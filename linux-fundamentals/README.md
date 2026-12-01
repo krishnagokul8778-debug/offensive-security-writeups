@@ -30,8 +30,12 @@ Hands-on Linux command-line challenges from the **CICSA** course labs (Part 1: T
 | 18 | Specific Line Extraction | `sed -n 'Np'`, `awk 'NR==N'`, `head \| tail` | ✅ Solved | [link](linux-beginner-level-18-specific-line-extraction.md) |
 | 19 | Delimited Column Extraction | `cut -d -f`, `awk -F`, multi-condition filters | ✅ Solved | [link](linux-beginner-level-19-delimited-column-extraction.md) |
 | 20 | SSH Key Authentication | `chmod 600`, `ssh -i`, octal permissions | ✅ Solved | [link](linux-beginner-level-20-ssh-key-authentication.md) |
+| 21 | Local Port Discovery | `ss -tlnp`, `netstat`, `nc` | ✅ Solved | [link](linux-beginner-level-21-local-port-discovery.md) |
+| 22 | Process Environment Inspection | `ps aux`, `pgrep`, `/proc/<PID>/environ` | ✅ Solved | [link](linux-beginner-level-22-process-environment-inspection.md) |
+| 23 | Scheduled Cron Jobs | `/etc/cron.d`, script review, `base64 -d` | ✅ Solved | [link](linux-beginner-level-23-scheduled-cron-jobs.md) |
+| 24 | Finding Files by Timestamp | `find -mmin/-mtime`, `ls -lt`, timestomp decoys | ✅ Solved | [link](linux-beginner-level-24-finding-files-by-timestamp.md) |
 
-**Totals:** 19 solved · 1 lab misconfigured · 20 attempted
+**Totals:** 23 solved · 1 lab misconfigured · 24 attempted
 
 ## Skills covered so far
 - Navigating and searching the filesystem (`cd`, `ls -la`, `find`, `readlink`)
@@ -40,6 +44,7 @@ Hands-on Linux command-line challenges from the **CICSA** course labs (Part 1: T
 - Comparing files and spotting tampering (`wc`, `cmp`, `diff`)
 - Extracting lines and columns from structured data (`sed`, `awk`, `cut`)
 - Key-based SSH authentication and private-key hygiene (`ssh -i`, `chmod 600`)
+- Host triage for incident response: listening ports (`ss`), processes and their environment (`ps`, `/proc`), cron persistence, timestamp timelines (`find -mmin`)
 - Linux permissions for files and directories (`chmod`, `ls -ld`, ownership)
 - Shell mechanics: pipes, stdout/stderr redirection, option parsing (`--`)
 - Troubleshooting: diagnosing a broken lab (root-owned `700` directory) with evidence

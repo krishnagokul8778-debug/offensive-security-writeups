@@ -19,6 +19,14 @@ Files whose names start with a dot (`.`) are hidden from a regular `ls`. Find th
 | `ls -la` | `-a` = all: shows hidden files too; `-l` = detailed list |
 | `cat .secret_flag` | Read the hidden file; the leading dot is part of the name |
 
+## Trail
+```
+~ (home)
+  ├─ ls ─────▶ instructions.txt only (hidden file not shown)
+  └─ ls -la ─▶ .secret_flag  (dot = hidden)
+                 └─ cat .secret_flag ──▶ CTF{…} 🎯
+```
+
 ## Walkthrough
 1. In `~`, `cat instructions.txt` printed the hint: *"There is a hidden file in this directory. Use 'ls' with the right option to view hidden files."*
 2. `ls` showed only `instructions.txt`, so the hidden file was missing.

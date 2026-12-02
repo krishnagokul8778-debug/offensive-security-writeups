@@ -24,6 +24,15 @@ lrwxrwxrwx. 1 student student 33 ... start_symlink -> /opt/shortcuts/chain_a/mid
 | `readlink -f <link>` | Follow the whole chain and print the final real file |
 | `cat <link>` | Read the final file's contents (cat follows links automatically) |
 
+## Trail
+```
+~/start_symlink
+  └─▶ /opt/shortcuts/chain_a/middle_hop        (readlink: hop 1)
+      └─▶ /opt/shortcuts/chain_b/final_target  (readlink: hop 2)
+          └─▶ /opt/real_vault/authorized_secret.txt  (readlink -f: final)
+              └─ cat start_symlink ──▶ CTF{…} 🎯
+```
+
 ## Walkthrough
 1. `ls -la` showed `start_symlink -> /opt/shortcuts/chain_a/middle_hop`.
 2. `readlink start_symlink` printed `/opt/shortcuts/chain_a/middle_hop` (hop 1).

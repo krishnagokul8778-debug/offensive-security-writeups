@@ -22,6 +22,16 @@ Connect the VPN profile, then **Open lab** to get a browser shell as user `stude
 | `cat <file>` | **Read**: print a file's contents (files only; on a folder it says "Is a directory") |
 | `pwd` | Show the full path of where you are |
 
+## Trail
+```
+~ (home) ── ls -la ──▶ README.txt + documents/
+   └─ cd documents ──▶ archive/
+      └─ cd archive ──▶ 2026/
+         └─ cd 2026 ──▶ backups/
+            └─ cd backups ──▶ flag.txt ── cat ──▶ CTF{…} 🎯
+   (wrong turns: cd .profile ✗ file not dir · README.txt ✗ not a command · cd .. ✗ left documents)
+```
+
 ## Walkthrough
 
 1. **Home (`~`)**: `ls -la` showed `.bashrc`, `.profile`, `README.txt` and the directory `documents`.

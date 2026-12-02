@@ -23,6 +23,15 @@
 | `ls -lt /var/log/system_snapshots \| head -5` | Newest files first |
 | `cat /var/log/system_snapshots/<file>` | Read the flag (folder + filename = full path) |
 
+## Trail
+```
+/var/log/system_snapshots (801 entries)
+  ├─ find -type f -mmin -15 ──▶ (empty: the 15-min window had passed)
+  └─ ls -lt | head ──▶ top: Dec 1 16:56, 31 bytes ◀ odd one out
+                        rest: Nov 1 16:56, 44 bytes (back-dated decoys)
+       └─ cat /var/log/system_snapshots/report_a7e38a4b36e39a51.log ──▶ CTF{…} 🎯
+```
+
 ## Walkthrough
 1. `cat README.txt`: one file was created in the last 15 minutes; use `find … -type f -mmin -15`.
 2. `ls … | wc -l` → 801 entries.

@@ -29,6 +29,14 @@ A script, `get_flag.sh`, prints the flag, but you don't have permission to execu
 | `chmod u+rx get_flag.sh` | Give the owner (`u`) read + execute; a shell script needs **both** |
 | `./get_flag.sh` | Run the script in the current folder |
 
+## Trail
+```
+get_flag.sh  ---------- (no permissions)
+  ├─ ./get_flag.sh ──▶ Permission denied ✗
+  ├─ chmod +r ──▶ -r--r--r-- ──▶ ./get_flag.sh ──▶ still denied ✗ (no x)
+  └─ chmod u+rx ──▶ -r-x------ ──▶ ./get_flag.sh ──▶ CTF{…} 🎯
+```
+
 ## Walkthrough
 1. `ls -la` showed `get_flag.sh` (78 bytes) with permissions `----------`: no read, write or execute for anyone.
 2. `cat README.txt` gave the hint: *"The script 'get_flag.sh' exists, but you do not have permission to execute it. Use 'chmod' to fix its permissions."*

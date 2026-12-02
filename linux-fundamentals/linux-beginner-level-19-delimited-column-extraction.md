@@ -26,6 +26,16 @@ record    type      ID    status     group              key               flag
 | `awk -F ':' '$2=="X" && $4=="Y" {print $6}'` | Print column 6 only where both conditions match |
 | `wc -l` | Count lines (10,000) |
 
+## Trail
+```
+records.csv (10,000 rows, 7 colon-separated fields)
+  ├─ grep "CTF{" ──▶ nothing (key stored raw)
+  ├─ README: column 2 = SEC_AUDIT_PROBE AND column 4 = ACTIVE_AUTHORIZED
+  └─ grep SEC_AUDIT_PROBE | grep ACTIVE_AUTHORIZED ──▶ rec_6432
+       └─ cut -d ':' -f 6 ──▶ key ──▶ CTF{key} 🎯
+  (cut -f N ✗ placeholder · cut -f ✗ missing number)
+```
+
 ## Walkthrough
 1. `cat README.txt`: conditions on columns 2 and 4; key in column 6; wrap as `CTF{key}`.
 2. `head -5 records.csv`: confirmed 7 colon-separated fields; column 6 is a hex key on every row.

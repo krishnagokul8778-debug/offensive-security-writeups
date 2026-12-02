@@ -20,6 +20,15 @@ A flag is buried inside `server.log`, which has thousands of log entries. Use `l
 | `less server.log` | Page through (Space = next page, `/text` = search, `q` = quit) |
 | `grep "CTF" server.log` | Print only the lines containing `CTF`, i.e. the flag line |
 
+## Trail
+```
+server.log (340 KB, 6,000 lines)
+  ├─ head ──▶ lines 1–10: "INFO System normal: heartbeat" (no flag)
+  ├─ tail ──▶ lines 5991–6000: heartbeats (no flag)
+  └─ grep CTF server.log ──▶ the one flag line ──▶ CTF{…} 🎯
+     (grep "CTF"server.log ✗ missing space → grep waited on stdin)
+```
+
 ## Walkthrough
 1. `ls -la` showed `README.txt` and `server.log` (340,902 bytes).
 2. `head server.log` showed lines `[1]`–`[10]`, all `INFO System normal: heartbeat <number>`.

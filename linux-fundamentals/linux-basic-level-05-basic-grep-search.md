@@ -21,6 +21,14 @@ The lab host (`*.challenges.pentestgarage.com`) resolves to a private `172.31.x.
 | `grep "CTF{" data.txt` | Print only the line containing `CTF{`; the `{` avoids random "CTF" matches in the noise |
 | `grep -o "CTF{[^}]*}" data.txt` | (Optional) `-o` prints only the matched flag text, not the whole line |
 
+## Trail
+```
+data.txt (10 MB of base64-like noise)
+  ├─ head -c 300 ──▶ random junk, so don't cat it
+  └─ grep "CTF{" data.txt ──▶ USER_SECRET_FLAG=CTF{…} 🎯
+     (grep "CTF{"data.txt ✗ missing space → hung waiting for input → Ctrl+C)
+```
+
 ## Walkthrough
 1. `head -c 300 data.txt` showed the noise: long lines of base64-like random characters.
 2. `grep "CTF{" data.txt` found the one secret line: `USER_SECRET_FLAG=CTF{REDACTED}`.

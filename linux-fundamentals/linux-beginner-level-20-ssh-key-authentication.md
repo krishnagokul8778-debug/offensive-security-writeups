@@ -26,6 +26,16 @@ An SSH private key `id_rsa_user12` was left in the home directory with permissio
 | `cat flag.txt` | Read the flag in user12's home |
 | `exit` | Close the SSH session and return to `student` |
 
+## Trail
+```
+id_rsa_user12 (-rwxrwxrwx, 777: SSH rejects it)
+  └─ chmod 600 ──▶ -rw-------
+       └─ ssh -i id_rsa_user12 user12@localhost ──▶ yes (trust host key)
+            └─ whoami = user12 ──▶ ls -la ──▶ flag.txt (-r-------- user12 only)
+                 └─ cat flag.txt ──▶ CTF{…} 🎯 ──▶ exit
+  (ssh -i id _rsa_user12 ✗ stray space split the filename)
+```
+
 ## Walkthrough
 1. `chmod 600 id_rsa_user12` → `ls -la` showed `-rw-------. student student 476 … id_rsa_user12`.
 2. The first SSH attempt had a stray space (`ssh -i id _rsa_user12 …`), so SSH read the key as `id` ("Identity file id not accessible") and the host as `_rsa_user12` ("Could not resolve hostname").

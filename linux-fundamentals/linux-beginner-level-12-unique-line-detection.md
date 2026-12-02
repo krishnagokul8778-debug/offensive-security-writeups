@@ -20,6 +20,14 @@
 | `uniq -d` | Print only lines that occur more than once |
 | `uniq -c` | Prefix each line with its count |
 
+## Trail
+```
+data.txt (7,596 lines of 32-char hex tokens, each repeated)
+  └─ sort ──▶ duplicates side by side
+       └─ uniq -u ──▶ 1 line that appears once (not hex)
+            └─ README: wrap as CTF{token} ──▶ CTF{…} 🎯
+```
+
 ## Walkthrough
 1. `ls -la` showed `README.txt` and `data.txt` (250,661 bytes).
 2. `head data.txt` showed 32-character hex tokens (e.g. `16b55bd151783e7b71c9313e84cfa13e`).

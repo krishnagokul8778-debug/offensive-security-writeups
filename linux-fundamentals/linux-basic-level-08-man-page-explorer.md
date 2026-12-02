@@ -28,6 +28,13 @@ A custom security utility manual is installed. Run `man cicsa-vault` to read the
 | `man -k cicsa` | Search manual names/descriptions if unsure of the exact name |
 | `man cicsa-vault \| grep "CTF{"` | Pipe the manual text into grep to print just the flag line |
 
+## Trail
+```
+man CICSA volt ──▶ No manual entry ✗ (case + spelling)
+man cicsa-vault ──▶ CICSA-VAULT(1) page
+  └─ /CTF (search) ──▶ "Here is the dynamic challenge flag: CTF{…}" 🎯
+```
+
 ## Walkthrough
 1. `man cicsa-vault` opened the manual page `CICSA-VAULT(1)`, Version 1.0, author "Security Operations Team".
 2. Searching or scrolling to the end found: *"Here is the dynamic challenge flag: CTF{...}"*, followed by a NOTES section.

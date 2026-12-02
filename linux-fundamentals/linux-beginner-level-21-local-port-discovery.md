@@ -26,6 +26,15 @@ An internal daemon listens locally on one TCP port between 30000 and 30050. Disc
 | `curl http://127.0.0.1:30037` | Alternative if the service speaks HTTP |
 | `nc -zv 127.0.0.1 30000-30050 2>&1 \| grep -i succeeded` | Scan the range without ss (attacker-style) |
 
+## Trail
+```
+ss -tlnp / netstat -tlnp
+  ├─ 0.0.0.0:80 ────────▶ web terminal (ignore)
+  └─ 127.0.0.1:30037 ───▶ hidden daemon (loopback only)
+       └─ nc 127.0.0.1 30037 ──▶ AUTHENTICATED_SECURE_PAYLOAD: CTF{…} 🎯
+  (nc 127.0.0.1:30037 ✗ nc needs host SPACE port)
+```
+
 ## Walkthrough
 1. `ss -tlnp` showed two listeners:
    - `0.0.0.0:80`: the browser-terminal web service

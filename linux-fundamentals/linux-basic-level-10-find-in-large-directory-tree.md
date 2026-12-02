@@ -25,6 +25,14 @@ find  <start dir>  -name  "<filename>"
 | `find /home/student -name "..." -exec cat {} \;` | (Alternative) find and cat in one command |
 | `find /home/student -iname "*secret_flag*"` | (Fallback) case-insensitive, wildcard search |
 
+## Trail
+```
+/home/student (dir_1 … dir_20, nested sub-folders)
+  └─ find /home/student -name "secret_flag_artifact.txt"
+       └─▶ /home/student/dir_14/sub_7/secret_flag_artifact.txt
+             └─ cat ──▶ CTF{…} 🎯
+```
+
 ## Walkthrough
 1. `ls` showed 20 top-level folders (`dir_1`–`dir_20`). Browsing them by hand would take ages.
 2. `find /home/student -name "secret_flag_artifact.txt"` returned `/home/student/dir_14/sub_7/secret_flag_artifact.txt`.

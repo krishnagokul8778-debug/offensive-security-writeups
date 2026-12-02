@@ -25,6 +25,14 @@ A background worker `vault_sync_worker` is running. Its command line does not sh
 | `cat /proc/30/environ \| tr '\0' '\n' \| grep VAULT_SECRET_KEY` | One variable per line, filtered to the key |
 | `strings /proc/30/environ` | Alternative way to split on NULs |
 
+## Trail
+```
+ps aux | grep vault_sync_worker ──▶ student, PID 30, /usr/local/bin/vault_sync_worker
+pgrep -f vault_sync_worker ──▶ 30
+  └─ /proc/30/environ (NUL-separated variables)
+       └─ tr '\0' '\n' | grep VAULT_SECRET_KEY ──▶ CTF{…} 🎯
+```
+
 ## Walkthrough
 1. `cat README.txt`: the flag isn't in `ps aux`; look in `/proc/<PID>/environ` for `VAULT_SECRET_KEY`.
 2. `ps aux | grep vault_sync_worker` → `student 30 … /bin/bash /usr/local/bin/vault_sync_worker` (the second line, PID 83, was the grep itself).

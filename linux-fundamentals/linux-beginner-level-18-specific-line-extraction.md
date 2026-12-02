@@ -18,6 +18,15 @@
 | `awk 'NR==38421' file` | `NR` = current line number; prints the line where it equals 38421 |
 | `head -n 38421 file \| tail -n 1` | First 38,421 lines, then keep only the last one |
 
+## Trail
+```
+dictionary.txt (50,000 lines)
+  ├─ sed -n '38421p' ──────────────┐
+  ├─ awk 'NR==38421' ──────────────┼──▶ same token ×3 ✅
+  └─ head -n 38421 | tail -n 1 ────┘
+        └─ README: wrap as CTF{token} ──▶ CTF{…} 🎯
+```
+
 ## Walkthrough
 1. `ls -la`: `dictionary.txt` = 2,099,984 bytes (~2 MB).
 2. `cat README.txt`: extract line 38,421 with sed/awk/head+tail, then *"Wrap the recovered token in CTF{<token>} to submit."*

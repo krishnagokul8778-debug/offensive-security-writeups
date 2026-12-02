@@ -17,6 +17,16 @@ Two 1,500-line server configuration dumps, `original_config.dump` and `modified_
 | `cmp a b` | Do they differ, and where does the first difference start? |
 | `diff a b` | What exactly changed? (`<` = first file, `>` = second file) |
 
+## Trail
+```
+original_config.dump  vs  modified_config.dump
+  ├─ wc -l ──▶ 1500 / 1500 (same count → a line was changed)
+  ├─ cmp ────▶ first difference: char 39178, line 842
+  └─ diff ───▶ 842c842
+               < sys_setting_param_842 = 0x32196_STATE_VERIFIED
+               > CTF{…} 🎯 (the attacker's change)
+```
+
 ## Walkthrough
 1. `ls -la`: `original_config.dump` 70,651 bytes vs `modified_config.dump` 70,635 bytes.
 2. `cat README.txt`: the secret parameter (flag) was modified in `modified_config.dump`.

@@ -15,6 +15,16 @@ cp /tmp/incoming_vault/flag_storage.bin ~/   # copy (original stays)
 cat ~/flag_storage.bin                        # or: strings ~/flag_storage.bin if it's binary
 ```
 
+## Trail
+```
+/tmp/incoming_vault/flag_storage.bin
+  ├─ ls -la /tmp/incoming_vault ──▶ Permission denied
+  ├─ cp …/flag_storage.bin ~/ ────▶ cannot stat: Permission denied
+  ├─ ls -ld /tmp/incoming_vault ──▶ drwx------ root root (root only)
+  ├─ sudo -l ──────────────────────▶ asks for a password (none given)
+  └─ Restart lab ──▶ same result ──▶ ⛔ lab misconfigured, reported
+```
+
 ## What actually happened
 | Command | Result |
 |---|---|

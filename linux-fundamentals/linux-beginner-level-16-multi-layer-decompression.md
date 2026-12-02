@@ -22,6 +22,14 @@
 
 The `*cat` tools write to stdout and ignore file extensions; `>` saves each layer to a numbered file.
 
+## Trail
+```
+compressed.bin ─xzcat─▶ layer1 ─bzcat─▶ layer2 ─zcat─▶ layer3 ─tar xvf─▶ flag.txt
+     (XZ)              (bzip2)          (gzip,          (tar)           (text)
+                                         was stage1.tar)                  └─ cat ──▶ CTF{…} 🎯
+  (zcat / bzcat on the XZ layer ✗ → empty layer1: match the tool to `file` output)
+```
+
 ## Walkthrough
 
 | Step | Command | `file` result of output |

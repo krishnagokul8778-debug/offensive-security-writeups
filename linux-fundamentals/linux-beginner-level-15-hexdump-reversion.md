@@ -14,6 +14,14 @@
 - `xxd` output format: `offset: hex bytes  text-preview`.
 - `xxd -r` reverses a **formatted** dump (with offsets). `xxd -r -p` reverses **plain** hex (just digits).
 
+## Trail
+```
+hexdump.txt (formatted xxd dump with offsets)
+  └─ xxd -r ──▶ plain hex text 4354467b… (= "CTF{" still encoded)
+       └─ xxd -r -p ──▶ CTF{…} 🎯
+  one-liner: xxd -r hexdump.txt | xxd -r -p
+```
+
 ## Walkthrough
 1. `cat README.txt`: *"Reconstruct the original plaintext / binary using 'xxd -r' (or 'xxd -r -p')"*.
 2. `cat hexdump.txt` showed a formatted xxd dump. The text-preview column read `4354467b… (REDACTED)…`, i.e. the dumped bytes were themselves hex characters.

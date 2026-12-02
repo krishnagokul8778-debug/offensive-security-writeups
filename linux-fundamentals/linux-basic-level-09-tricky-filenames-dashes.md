@@ -17,6 +17,13 @@ Commands treat arguments starting with `-` as options. To pass such a name as a 
 | Path prefix | `cat ./-flag_with_dash.txt` | `./` = current folder; the argument now starts with `.`, not `-` |
 | End of options | `cat -- -flag_with_dash.txt` | `--` means "no more options; everything after is a filename" |
 
+## Trail
+```
+-flag_with_dash.txt
+  ├─ cat -flag_with_dash.txt ──▶ invalid option -- 'f' ✗ (dash = option)
+  └─ cat ./-flag_with_dash.txt ──▶ CTF{…} 🎯   (or: cat -- -flag_with_dash.txt)
+```
+
 ## Walkthrough
 1. `ls -la` showed `-flag_with_dash.txt` (31 bytes) and `README.txt`.
 2. `cat -flag_with_dash.txt` gave `cat: invalid option -- 'f'`: cat read `-f` as an option flag.

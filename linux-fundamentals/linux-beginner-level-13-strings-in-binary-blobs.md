@@ -23,6 +23,14 @@
 | `strings firmware.bin \| head` | First readable runs: short random junk (`U[Dz`, `uH1e`, `t9uj`…) |
 | `strings firmware.bin \| grep "CTF{"` | Extract readable text, then keep only the flag line |
 
+## Trail
+```
+firmware.bin (512 KB)
+  ├─ file ──▶ data (raw binary)
+  ├─ strings | head ──▶ short random junk
+  └─ strings | grep "CTF{" ──▶ CTF{…} 🎯
+```
+
 ## Walkthrough
 1. `file firmware.bin` → `data`, confirming a binary blob.
 2. `strings firmware.bin | head` showed that random bytes also produce meaningless short "strings", so filtering is needed.

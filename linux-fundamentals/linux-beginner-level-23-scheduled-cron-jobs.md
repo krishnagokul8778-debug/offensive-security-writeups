@@ -26,6 +26,15 @@ A cron task runs every minute as root. Inspect `/etc/cron*` or `/var/spool/cron`
 | `cat …/snapshot_latest.b64` | View the encoded data |
 | `base64 -d …/snapshot_latest.b64` | Decode to the flag |
 
+## Trail
+```
+/etc/cron.d/audit_sync  (only file dated today)
+  └─ "* * * * * root /usr/local/bin/sync_audit_report.sh"   (every minute, as root)
+       └─ copies /root/.secret_vault/master.b64 ──▶ /var/log/audit_snapshots/snapshot_latest.b64
+            └─ chmod 644 (world-readable: the leak)
+                 └─ base64 -d ──▶ CTF{…} 🎯
+```
+
 ## Walkthrough
 1. **404 on first open:** the lab URL returned nginx `404 Not Found`. VPN was up and DNS resolved to the platform ingress `172.31.31.148`, so the ingress had no backend for that host. Fixed by relaunching the lab and using the new link.
 2. `ls -la /etc/cron*`: system files dated 2021–2022, plus **`/etc/cron.d/audit_sync`** dated **Dec 1 14:03** (lab start). The recent timestamp made it the odd one out.

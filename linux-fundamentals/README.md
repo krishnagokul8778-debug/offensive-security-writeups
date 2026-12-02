@@ -34,8 +34,16 @@ Hands-on Linux command-line challenges from the **CICSA** course labs (Part 1: T
 | 22 | Process Environment Inspection | `ps aux`, `pgrep`, `/proc/<PID>/environ` | ✅ Solved | [link](linux-beginner-level-22-process-environment-inspection.md) |
 | 23 | Scheduled Cron Jobs | `/etc/cron.d`, script review, `base64 -d` | ✅ Solved | [link](linux-beginner-level-23-scheduled-cron-jobs.md) |
 | 24 | Finding Files by Timestamp | `find -mmin/-mtime`, `ls -lt`, timestomp decoys | ✅ Solved | [link](linux-beginner-level-24-finding-files-by-timestamp.md) |
+| 25 | Shell History Forensics | `~/.bash_history`, `openssl enc -d`, `tar` | ✅ Solved | [link](linux-beginner-level-25-shell-history-forensics.md) |
 
-**Totals:** 23 solved · 1 lab misconfigured · 24 attempted
+**Totals:** 24 solved · 1 lab misconfigured · 25 attempted
+
+| Section | Levels | Status |
+|---|---|---|
+| Linux Basic | 01–10 | ✅ Complete (9 solved, 06 lab misconfigured) |
+| Linux Beginner | 11–25 | ✅ Complete (15/15 solved) |
+
+Each write-up includes a **Trail** diagram: the path from the starting clue to the flag, including wrong turns.
 
 ## Skills covered so far
 - Navigating and searching the filesystem (`cd`, `ls -la`, `find`, `readlink`)
@@ -45,6 +53,7 @@ Hands-on Linux command-line challenges from the **CICSA** course labs (Part 1: T
 - Extracting lines and columns from structured data (`sed`, `awk`, `cut`)
 - Key-based SSH authentication and private-key hygiene (`ssh -i`, `chmod 600`)
 - Host triage for incident response: listening ports (`ss`), processes and their environment (`ps`, `/proc`), cron persistence, timestamp timelines (`find -mmin`)
+- Shell history forensics and decrypting attacker artifacts (`.bash_history`, `openssl enc -d`, `tar`)
 - Linux permissions for files and directories (`chmod`, `ls -ld`, ownership)
 - Shell mechanics: pipes, stdout/stderr redirection, option parsing (`--`)
 - Troubleshooting: diagnosing a broken lab (root-owned `700` directory) with evidence

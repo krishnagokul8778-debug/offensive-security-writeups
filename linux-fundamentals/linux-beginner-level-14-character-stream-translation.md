@@ -18,6 +18,14 @@ tr 'A-Za-z' 'N-ZA-Mn-za-m'
 #   A-Z → N…Z,A…M      a-z → n…z,a…m
 ```
 
+## Trail
+```
+ciphertext.txt ──▶ PGS{…}   (PGS = ROT13 of CTF)
+  ├─ tr 'A-Za-z' 'N-ZA-Mn-za-m' ──▶ CTF{…} ──▶ submitted ✗ rejected
+  ├─ cat README.txt ──▶ digits are ALSO swapped (0↔9, 1↔8 …)
+  └─ tr 'A-Za-z0-9' 'N-ZA-Mn-za-m9876543210' ──▶ CTF{…} ✅ accepted 🎯
+```
+
 ## Walkthrough
 1. `ls -la` showed `README.txt` and `ciphertext.txt` (105 bytes).
 2. `cat ciphertext.txt` showed:

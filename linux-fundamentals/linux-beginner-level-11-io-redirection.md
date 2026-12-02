@@ -25,6 +25,13 @@ Run `./noisy_generator`. It writes hundreds of error lines to stderr and normal 
 | `2>&1` | merge stderr into stdout |
 | `cmd \| grep x` | pipe stdout (only) into another command |
 
+## Trail
+```
+./noisy_generator ──▶ 300 ERROR (stderr) + 300 DEBUG lines mixed on screen
+  ├─ ./noisy_generator2>/dev/null ──▶ No such file ✗ (missing space)
+  └─ ./noisy_generator 2>/dev/null ──▶ stderr discarded ──▶ CTF{…} 🎯
+```
+
 ## Walkthrough
 1. `./noisy_generator` flooded the screen with 300 pairs of `ERROR: [System.IO.Fault] Null pointer encountered in trace chunk N` and `DEBUG: Routine probe ping #N healthy`.
 2. `./noisy_generator2>/dev/null` (no space) gave `No such file or directory`, because bash read `noisy_generator2` as the program name.

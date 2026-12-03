@@ -6,6 +6,8 @@ Hands-on Linux command-line challenges from the **CICSA** course labs (Part 1: T
 
 **Status:** 🔄 in progress, updated as I complete more levels.
 
+> ➡️ The next tier — privilege escalation and forensics — is in [**Linux Intermediate**](../linux-intermediate/).
+
 ## Progress
 
 | # | Level | Skill | Status | Write-up |
@@ -15,7 +17,7 @@ Hands-on Linux command-line challenges from the **CICSA** course labs (Part 1: T
 | 03 | View Large File Contents | `head`, `tail`, `less`, `grep` | ✅ Solved | [link](linux-basic-level-03-view-large-file-contents.md) |
 | 04 | File Permissions | `chmod`, rwx bits | ✅ Solved | [link](linux-basic-level-04-file-permissions-chmod.md) |
 | 05 | Basic Grep Search | `grep`, `grep -o` on 10 MB noise | ✅ Solved | [link](linux-basic-level-05-basic-grep-search.md) |
-| 06 | File Manipulation | `cp`, `mv`, directory permissions | ⛔ Lab misconfigured (diagnosed and reported) | [link](linux-basic-level-06-file-manipulation-cp-mv.md) |
+| 06 | File Manipulation | `cp`, `mv`, directory permissions | ✅ Solved (1st instance misconfigured — diagnosed & reported; solved on a fixed one) | [link](linux-basic-level-06-file-manipulation-cp-mv.md) |
 | 07 | Symlink Following | `readlink`, `readlink -f` | ✅ Solved | [link](linux-basic-level-07-symlink-following.md) |
 | 08 | Man Page Explorer | `man`, pager search | ✅ Solved | [link](linux-basic-level-08-man-page-explorer.md) |
 | 09 | Tricky Filenames (Dashes) | `./-file`, `--` | ✅ Solved | [link](linux-basic-level-09-tricky-filenames-dashes.md) |
@@ -36,12 +38,13 @@ Hands-on Linux command-line challenges from the **CICSA** course labs (Part 1: T
 | 24 | Finding Files by Timestamp | `find -mmin/-mtime`, `ls -lt`, timestomp decoys | ✅ Solved | [link](linux-beginner-level-24-finding-files-by-timestamp.md) |
 | 25 | Shell History Forensics | `~/.bash_history`, `openssl enc -d`, `tar` | ✅ Solved | [link](linux-beginner-level-25-shell-history-forensics.md) |
 
-**Totals:** 24 solved · 1 lab misconfigured · 25 attempted
+**Totals:** 25 solved · 25 attempted
 
 | Section | Levels | Status |
 |---|---|---|
-| Linux Basic | 01–10 | ✅ Complete (9 solved, 06 lab misconfigured) |
+| Linux Basic | 01–10 | ✅ Complete (10/10 solved) |
 | Linux Beginner | 11–25 | ✅ Complete (15/15 solved) |
+| [Linux Intermediate](../linux-intermediate/) | 26–30 | ✅ 5/5 solved (privesc + forensics) |
 
 Each write-up includes a **Trail** diagram: the path from the starting clue to the flag, including wrong turns.
 

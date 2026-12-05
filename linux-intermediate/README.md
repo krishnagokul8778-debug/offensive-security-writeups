@@ -16,8 +16,10 @@ Hands-on Linux challenges from the **CICSA** course labs (Part 1: Threats and Vu
 | 29 | Git Forensics & Reflog | Recover a purged commit via **reflog** / dangling objects | T1552.001 | ✅ Solved | [link](linux-intermediate-level-29-git-forensics-reflog.md) |
 | 30 | Crash Dump & Swap Analysis | Recover a secret from a **Vim crash swap** file | T1552.001 | ✅ Solved | [link](linux-intermediate-level-30-crash-dump-swap-analysis.md) |
 | 31 | Advanced Bash Automation | **Bash loop** computing algorithm-derived archive passwords at scale | T1059.004 · T1552.001 | ✅ Solved | [link](linux-intermediate-level-31-bash-automation.md) |
+| 33 | SUID Subshell & PATH Hijack | **PATH hijack** of a SUID tool's bare-name helper call | T1574.007 · T1548.001 | ✅ Solved | [link](linux-intermediate-level-33-suid-subshell-path-hijack.md) |
+| 34 | Microservice REST API Handshake | **API abuse** — client-set role header + leaked payload (OWASP API2/API5) | T1190 · T1528 | ✅ Solved | [link](linux-intermediate-level-34-microservice-rest-api-handshake.md) |
 
-**Totals:** 6 solved · 6 attempted
+**Totals:** 8 solved · 8 attempted
 
 Each write-up includes a **Trail** diagram: the path from the starting clue to the flag, including wrong turns, plus a blue-team detection/mitigation section.
 
@@ -27,6 +29,8 @@ Each write-up includes a **Trail** diagram: the path from the starting clue to t
 - **Git forensics:** `git reflog`, `git fsck --dangling`, recovering commits erased by `git reset --hard`.
 - **Host/artifact forensics:** Vim swap (`.swp`) recovery, `strings` on crash dumps, recognising and decoding base64/hex tokens.
 - **Shell automation:** Bash `for` loops, variables and command substitution (`$(…)`), `md5sum`/`cut` for derived passwords, scripted `unzip -P` extraction at scale, `grep -rn` triage.
+- **Execution-flow hijacking:** `$PATH` interception against a SUID binary that calls helpers by bare name (`strings` to find the call, plant a fake earlier in `$PATH`).
+- **API / web-service exploitation:** probing an internal REST API with `curl` (methods, headers, JSON body), multi-step token handshakes, and OWASP API-Top-10 flaws — broken authentication and client-controlled authorization (role-as-header).
 
 ## Why this matters for SOC work
 These are the exact weaknesses a SOC analyst triages: a cron/SUID/sudo misconfiguration that lets a user become root, a credential committed to git and "deleted," or a secret left behind in a crash dump. Each write-up pairs the offensive method with the **detection and mitigation** a defender would apply — baselining SUID files, auditing sudoers, file-integrity monitoring on cron directories, secret-scanning in CI, and rotating any credential that leaks. Knowing how the attack works is what lets you write the detection for it.

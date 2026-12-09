@@ -11,14 +11,18 @@ Hands-on **Hard-tier** Linux challenges from the **CICSA** course labs (Part 1: 
 | # | Level | Technique | MITRE | Status | Write-up |
 |---|---|---|---|---|---|
 | 37 | Volatile Memory Forensics | Dump a daemon's **heap** via `/proc/$PID/mem` to recover a token held only in RAM | T1003.007 · T1140 | ✅ Solved | [link](linux-hard-level-37-volatile-memory-forensics.md) |
+| 38 | Network Pivoting & Handshake | Enumerate loopback listeners (`ss`), reach an isolated internal API, and forge a predictable `sha256(date)` signature token to authenticate | T1049 · T1046 · T1190 | ✅ Solved | [link](linux-hard-level-38-network-pivoting-sha256-handshake.md) |
+| 39 | In-Memory Datastore Forensics | Catch a fake Redis (a protocol **emulator**) with `ps aux`, speak its inline protocol, enumerate the 16 DBs, and decode the hidden vault key | T1057 · T1046 · T1140 | ✅ Solved | [link](linux-hard-level-39-in-memory-datastore-forensics.md) |
 
-**Totals:** 1 solved · 1 attempted
+**Totals:** 3 solved · 3 attempted
 
 Each write-up includes a **Trail** diagram (clue → flag, including wrong turns) and a blue-team detection/mitigation section. Multi-stage labs are documented as a **phased walkthrough**.
 
 ## Skills covered
 - **Volatile memory forensics:** enumerating processes (`ps`), mapping a process's memory with `/proc/$PID/maps`, dumping the `[heap]` region from `/proc/$PID/mem`, and carving secrets out of a RAM dump (`strings`).
 - **Live-process credential recovery:** recognising that on-disk anti-forensics (wiped args, deleted files) doesn't protect a secret that must exist decoded in RAM at runtime.
+- **Network pivoting & weak auth:** enumerating local socket listeners (`ss -tlnp`), reaching services on isolated loopback addresses, and forging a predictable signature token (hash of a public value, no secret key) to bypass an internal API's auth.
+- **In-memory datastore forensics:** verifying what's *actually running* (`ps aux`) vs what a config file claims, recognising a protocol emulator, matching the right wire protocol (inline vs RESP), enumerating logical databases, and decoding an obfuscated (base64) payload.
 
 ## Why this matters for SOC work
-Volatile-memory acquisition and analysis is core incident-response tradecraft — on a real host you capture RAM (LiME, AVML, `/proc/kcore`) and carve artifacts with Volatility. These labs are a hands-on version: they show both how an attacker pulls a secret out of a running process and how a defender would detect it (ptrace/`/proc/<pid>/mem` access monitoring, `kernel.yama.ptrace_scope` hardening, running sensitive services under isolated accounts).
+Volatile-memory acquisition and analysis is core incident-response tradecraft — on a real host you capture RAM (LiME, AVML, `/proc/kcore`) and carve artifacts with Volatility. These labs are a hands-on version: they show both how an attacker pulls a secret out of a running process and how a defender would detect it (ptrace/`/proc/<pid>/mem` access monitoring, `kernel.yama.ptrace_scope` hardening, running sensitive services under isolated accounts). They also cover lateral reach over loopback-isolated services and triage of in-memory datastores — reinforcing a key DFIR habit: **trust what the process table shows, not just what a config file says.**

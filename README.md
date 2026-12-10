@@ -39,7 +39,7 @@ A tiered, level-by-level series of Linux labs from the CICSA course — from com
 |---|---|---|
 | [Linux fundamentals](linux-fundamentals/) | 01–25 | Linux Basic + Linux Beginner complete — **25 solved** |
 | [Linux intermediate](linux-intermediate/) | 26–36 | Privesc & forensics (Medium) — **10 solved**, 1 lab reported broken |
-| [Linux hard](linux-hard/) | 37–40 | Advanced exploitation & forensics (Hard) — **4 solved** |
+| [Linux hard](linux-hard/) | 37–42 | Advanced exploitation & forensics (Hard) — **6 solved** |
 
 ## Full reports
 

@@ -16,8 +16,11 @@ Hands-on **Hard-tier** Linux challenges from the **CICSA** course labs (Part 1: 
 | 40 | Advanced Host Persistence | Audit custom **systemd** units, find the planted `.service`, follow its `EnvironmentFile=` to the attacker's beacon secret | T1543.002 · T1036 · T1562.001 | ✅ Solved | [link](linux-hard-level-40-advanced-host-persistence.md) |
 | 41 | Binary Journal Reconstruction | Find a purged log's **sequence gap**, carve its fixed 64-byte packet from a binary journal, and XOR-decode it (key recovered from known-plaintext padding) | T1070 · T1140 | ✅ Solved | [link](linux-hard-level-41-binary-journal-reconstruction.md) |
 | 42 | Restricted Shell Jailbreak | Escape an `rbash` jail via a whitelisted `awk`, restore `PATH`, audit **SUID** binaries, and run the elevated reader for a root-only file | T1548.001 · T1059 · T1083 | ✅ Solved | [link](linux-hard-level-42-restricted-shell-jailbreak.md) |
+| 43 | Shared Library Interposition | Hijack a SUID binary's `dlopen()` of a **world-writable** library path by planting a malicious `.so` with a `constructor` that runs as root | T1574.006 · T1548.001 · T1059 | ✅ Solved | [link](linux-hard-level-43-shared-library-interposition.md) |
+| 44 | Kernel Privilege Architecture | Script a socket client to pass a **timed** kernel-internals quiz — capabilities, UID transitions, namespaces, auxv/`AT_SECURE`, seccomp BPF | T1548 · T1134 | ✅ Solved | [link](linux-hard-level-44-kernel-privilege-architecture.md) |
+| 45 | The Grand Capstone | **Full 5-stage chain:** socket recon → reassemble shattered logs (bash pipeline) → pivot to operator → `sudo find` GTFOBins → decrypt AES vault | T1046 · T1070 · T1078 · T1548.003 · T1555 | ✅ Solved | [link](linux-hard-level-45-the-grand-capstone.md) |
 
-**Totals:** 6 solved · 6 attempted
+**Totals:** 9 solved · 9 attempted · **series complete (incl. the 350-pt capstone)**
 
 Each write-up includes a **Trail** diagram (clue → flag, including wrong turns) and a blue-team detection/mitigation section. Multi-stage labs are documented as a **phased walkthrough**.
 
@@ -29,6 +32,9 @@ Each write-up includes a **Trail** diagram (clue → flag, including wrong turns
 - **Persistence & defense-evasion triage:** auditing `/etc/systemd/system/` for attacker-planted service units, distinguishing regular-file units from symlinks, spotting masked units (`-> /dev/null`) and masqueraded payloads (hidden `.`-dirs), and following `EnvironmentFile=` to a hidden secret.
 - **Anti-forensics binary carving:** detecting log tampering via sequence-number gaps, reversing fixed-size binary record layouts with `xxd`, carving a specific record with `dd`, and recovering a single-byte XOR key from known-plaintext padding.
 - **Restricted-shell escape & SUID abuse:** enumerating an `rbash` jail's whitelist, breaking out with a GTFOBins tool (`awk`/`vim`/`find`), restoring `PATH`, auditing SUID binaries (`find -perm -4000`), and abusing an over-privileged SUID reader.
+- **Shared-library interposition:** inspecting an ELF's dynamic dependencies (`readelf -d`, `strings`), finding a SUID binary that `dlopen()`s a library from a world-writable path, and planting a malicious `.so` whose `__attribute__((constructor))` runs as root (why `LD_PRELOAD` fails on SUID — secure-execution mode).
+- **Kernel privilege architecture:** the five pillars every Linux privesc leans on — POSIX capabilities, real/effective/saved UID transitions, kernel namespaces, the auxiliary vector (`AT_SECURE`), and seccomp BPF — plus scripting a socket client to pass a timed verification service.
+- **Multi-stage attack chaining (capstone):** stitching socket recon, anti-forensics log reassembly (`grep`/`sort`/`awk`/`base64`/`gunzip`), credential-based lateral movement, `sudo` GTFOBins privesc, and OpenSSL vault decryption into one end-to-end kill-chain.
 
 ## Why this matters for SOC work
 Volatile-memory acquisition and analysis is core incident-response tradecraft — on a real host you capture RAM (LiME, AVML, `/proc/kcore`) and carve artifacts with Volatility. These labs are a hands-on version: they show both how an attacker pulls a secret out of a running process and how a defender would detect it (ptrace/`/proc/<pid>/mem` access monitoring, `kernel.yama.ptrace_scope` hardening, running sensitive services under isolated accounts). They also cover lateral reach over loopback-isolated services and triage of in-memory datastores — reinforcing a key DFIR habit: **trust what the process table shows, not just what a config file says.**
